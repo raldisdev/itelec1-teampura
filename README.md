@@ -16,7 +16,7 @@
 2. composer install
 3. copy .env.example .env, then php artisan key:generate
 4. Create an empty MySQL database named carinderia
-5. php artisan migrate
+5. php artisan migrate:fresh --seed
 6. php artisan serve
 
 .env is never committed. All sample data is made up.
