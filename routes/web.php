@@ -9,3 +9,15 @@ Route::get('/menu', [MenuController::class, 'index'])->name('menu');
 Route::get('/contact', [ContactController::class, 'create'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])
 ->name('contact.store');
+
+Route::get('/orders/create',
+    [\App\Http\Controllers\OrderController::class, 'create'])
+    ->name('orders.create');
+
+Route::post('/orders',
+    [\App\Http\Controllers\OrderController::class, 'store'])
+    ->name('orders.store');
+
+Route::get('/orders/{order:reference_number}',
+    [\App\Http\Controllers\OrderController::class, 'show'])
+    ->name('orders.show');
