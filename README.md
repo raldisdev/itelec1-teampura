@@ -59,3 +59,22 @@
 | `GET` | `/admin/ulams` | Admin ulam management (create, edit, delete) |
 | `GET` | `/admin/orders` | Admin order queue and status updater |
 | `GET` | `/api/catalog` | JSON endpoint returning available ulams |
+
+## JSON Web Service (`GET /api/catalog`)
+Supports optional category filtering via `/api/catalog?category=1`.
+
+```json
+{
+  "count": 12,
+  "data": [
+    {
+      "id": 1,
+      "name": "Pork Adobo",
+      "category": "Pork",
+      "description": "Braised in soy sauce and vinegar",
+      "price": 65,
+      "servings_left": 20,
+      "is_available": true
+    }
+  ]
+}
