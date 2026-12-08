@@ -21,3 +21,13 @@ Route::post('/orders',
 Route::get('/orders/{order:reference_number}',
     [\App\Http\Controllers\OrderController::class, 'show'])
     ->name('orders.show');
+
+Route::redirect('/admin', '/admin/ulams');
+
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::resource('ulams', \App\Http\Controllers\Admin\UlamController::class)->except('show');
+    Route::get('orders', [\App\Http\Controllers\Admin\OrderController::class, 'index'])->name('orders.index');
+    Route::patch('orders/{order:id}/status', [\App\Http\Controllers\Admin\OrderController::class, 'updateStatus'])->name('orders.status');
+});
+
+Route::get('/api/catalog', [\App\Http\Controllers\Api\CatalogController::class, 'index'])->name('api.catalog');
