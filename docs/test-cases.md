@@ -15,9 +15,9 @@ Status values: Not run / Pass / Fail (update after testing each feature)
 | TC07 | R4: order 2 servings of Pork Adobo | Order saved, servings_left down by 2 | Pass |
 | TC08 | R4: order more than servings left | Validation error, nothing saved | Pass |
 | TC09 | R4: open order status page | Order and its items shown | Pass |
-| TC10 | R5: add an ulam in /admin | Saved, flash message, shows on Menu | Pass |
-| TC11 | R5: edit then delete an ulam | Changes saved, deleted ulam gone | Pass |
-| TC12 | R5: update an order's status | New status saved and shown | Pass |
+| TC10 | Admin ulam create validation | Open `/admin/ulams/create`, leave blank, click **Save ulam** | Required field errors shown; no row added | Pass |
+| TC11 | Admin ulam create, edit, delete | Create *Bicol Express*, edit price/servings, click **Delete** and confirm prompt | Each action updates DB and displays green flash message | Pass |
+| TC12 | Admin order status update | Open `/admin/orders`, change order status from `Pending` to `Completed`, click **Update** | Order status updates to `Completed` with flash confirmation | Pass |
 | TC13 | R6: open /api/catalog | JSON list of ulam from the database | Pass |
 | TC14 | R2: view pages at phone width | Layout fits, nothing cut off | Pass |
 | TC15 | R7: check every form | Each form has a CSRF token | Not run |
