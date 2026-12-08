@@ -25,3 +25,10 @@ Status values: Not run / Pass / Fail (update after testing each feature)
 Notes:
 - TC13: the JSON endpoint is /api/catalog (also /api/catalog?category=1 filters by category).
 - TC15: the Menu search form uses GET, so it has no CSRF token. Only POST/PUT/PATCH/DELETE forms need @csrf: Contact Us, the order form, the admin create/edit forms, the delete forms, and the status forms.
+
+## Milestone 4: Orders & Transactions
+| ID | Scenario | Steps | Expected Result | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| TC07 | Empty order submission | Open `/orders/create`, leave all fields blank, click **Place order** | Validation error list displayed; nothing saved to `orders` | Pass |
+| TC08 | Valid pickup order | Fill valid customer name, contact, future pickup time, Pork Adobo, quantity 2; submit | Redirects to `/orders/{ref}` with flash message; `servings_left` decrements by 2 | Pass |
+| TC09 | Insufficient servings rollback | Request 99 servings when 18 remain | Transaction rolls back; `Not enough servings` error shown; old input preserved | Pass |
