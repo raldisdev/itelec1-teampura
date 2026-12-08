@@ -12,12 +12,14 @@
 - **R6 — Admin Management:** Full CRUD for ulams under `/admin/ulams` (with validation and delete confirmation) plus order status management under `/admin/orders`.
 - **R7 — JSON Web Service:** Public `/api/catalog` endpoint returning live menu data as JSON.
 
-## Members
-- Rald Vincent C. Sillar: Project lead and integrator
-- Airene Q. Villacorta: QA and documentation
-- Glyzelle D. Laresma: Frontend and Blade developer
-- Jeryl Clouie M. Adlawan: Frontend and Blade developer
-- Dinah Bathshebha Callelero: Database and backend developer
+## Group Members
+| # | Full Name | Role |
+| :---: | :--- | :--- |
+| 1 | Rald Vincent C. Sillar | Project lead and integrator |
+| 2 | Airene Q. Villacorta | QA and documentation |
+| 3 | Glyzelle D. Laresma | Frontend and Blade developer |
+| 4 | Jeryl Clouie M. Adlawan | Frontend and Blade developer |
+| 5 | Dinah Bathshebha Callelero | Database and backend developer |
 
 ## Setup
 1. `git clone https://github.com/raldisdev/itelec1-teampura.git`
