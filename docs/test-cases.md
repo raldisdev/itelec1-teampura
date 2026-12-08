@@ -15,20 +15,13 @@ Status values: Not run / Pass / Fail (update after testing each feature)
 | TC07 | R4: order 2 servings of Pork Adobo | Order saved, servings_left down by 2 | Pass |
 | TC08 | R4: order more than servings left | Validation error, nothing saved | Pass |
 | TC09 | R4: open order status page | Order and its items shown | Pass |
-| TC10 | Admin ulam create validation | Open `/admin/ulams/create`, leave blank, click **Save ulam** | Required field errors shown; no row added | Pass |
-| TC11 | Admin ulam create, edit, delete | Create *Bicol Express*, edit price/servings, click **Delete** and confirm prompt | Each action updates DB and displays green flash message | Pass |
-| TC12 | Admin order status update | Open `/admin/orders`, change order status from `Pending` to `Completed`, click **Update** | Order status updates to `Completed` with flash confirmation | Pass |
-| TC13 | R6: open /api/catalog | JSON list of ulam from the database | Pass |
+| TC10 | R6: admin ulam create validation | Required field errors shown; no row added | Pass |
+| TC11 | R6: admin ulam create, edit, delete | Each action updates DB and displays green flash message | Pass |
+| TC12 | R6: admin order status update | Order status updates to Completed with flash confirmation | Pass |
+| TC13 | R7: JSON catalog web service | Returns JSON object with count and data array of active ulams | Pass |
 | TC14 | R2: view pages at phone width | Layout fits, nothing cut off | Pass |
-| TC15 | R7: check every form | Each form has a CSRF token | Not run |
+| TC15 | R7: check every form | Each POST/PUT/PATCH/DELETE form has a CSRF token | Pass |
 
 Notes:
-- TC13: the JSON endpoint is /api/catalog (also /api/catalog?category=1 filters by category).
-- TC15: the Menu search form uses GET, so it has no CSRF token. Only POST/PUT/PATCH/DELETE forms need @csrf: Contact Us, the order form, the admin create/edit forms, the delete forms, and the status forms.
-
-## Milestone 4: Orders & Transactions
-| ID | Scenario | Steps | Expected Result | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| TC07 | Empty order submission | Open `/orders/create`, leave all fields blank, click **Place order** | Validation error list displayed; nothing saved to `orders` | Pass |
-| TC08 | Valid pickup order | Fill valid customer name, contact, future pickup time, Pork Adobo, quantity 2; submit | Redirects to `/orders/{ref}` with flash message; `servings_left` decrements by 2 | Pass |
-| TC09 | Insufficient servings rollback | Request 99 servings when 18 remain | Transaction rolls back; `Not enough servings` error shown; old input preserved | Pass |
+- TC13: the JSON endpoint is `/api/catalog` (also `/api/catalog?category=1` filters by category).
+- TC15: the Menu search form uses GET, so it has no CSRF token. Only POST/PUT/PATCH/DELETE forms need `@csrf`: Contact Us, the order form, the admin create/edit forms, the delete forms, and the status forms.
