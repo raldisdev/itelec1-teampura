@@ -37,8 +37,14 @@
 3. Create your environment file and generate the application key:
    cp .env.example .env
    php artisan key:generate
-4. Create an empty MySQL database named `carinderia`
-5. `php artisan migrate:fresh --seed`
-6. `php artisan serve`
+### Database Configuration & Running Locally
+1. Create an empty MySQL database named `carinderia` in phpMyAdmin and set `DB_DATABASE=carinderia` in `.env`.
+2. Run migrations and seeders to create all tables and populate sample categories and ulams:
+   php artisan migrate:fresh --seed
+3. Start the Laravel development server:
+   php artisan serve
+4. Open `[http://127.0.0.1:8000](http://127.0.0.1:8000)` in your browser.
+
+.env is never committed. All names, prices, and sample records are made up.
 
 `.env` is never committed. All sample data is made up.
