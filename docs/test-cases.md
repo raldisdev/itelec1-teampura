@@ -25,3 +25,15 @@ Status values: Not run / Pass / Fail (update after testing each feature)
 Notes:
 - TC13: the JSON endpoint is `/api/catalog` (also `/api/catalog?category=1` filters by category).
 - TC15: the Menu search form uses GET, so it has no CSRF token. Only POST/PUT/PATCH/DELETE forms need `@csrf`: Contact Us, the order form, the admin create/edit forms, the delete forms, and the status forms.
+
+## Detailed Execution Steps (Milestones 4 & 5)
+| ID | Steps | Actual Result |
+| :--- | :--- | :--- |
+| TC07 | Open `/orders/create`, enter valid customer details, future pickup time, Pork Adobo, and 2 servings; click **Place order** | Redirected to `/orders/{ref}` with green flash message; `servings_left` dropped from 20 to 18 |
+| TC08 | Submit `/orders/create` requesting 99 servings of Pork Adobo when only 18 remain | Transaction rolled back; `Not enough servings. Only 18 left.` displayed; old input kept |
+| TC09 | Open `/orders/{ref}` after placing an order | Displayed reference number, `Pending` status, customer info, item table, and total |
+| TC10 | Open `/admin/ulams/create`, leave all fields blank, click **Save ulam** | Displayed 4 required-field validation errors; nothing inserted |
+| TC11 | Create *Bicol Express*, edit price to ₱100.00 and servings to 10, click **Delete** and confirm browser prompt | Created, updated, and deleted cleanly with green flash messages |
+| TC12 | Open `/admin/orders`, change order `ORD-KFAPZC` from `Pending` to `Completed`, click **Update** | Status badge changed to green `Completed` with flash confirmation |
+| TC13 | Visit `/api/catalog` in browser | Returned JSON with `"count": 12` and full `"data"` array of active ulams |
+| TC15 | Inspect page source across Contact, Order, Admin Ulam, and Admin Order forms | Verified `@csrf` hidden `_token` input present on every state-changing form |
