@@ -45,6 +45,17 @@
    php artisan serve
 4. Open `[http://127.0.0.1:8000](http://127.0.0.1:8000)` in your browser.
 
-.env is never committed. All names, prices, and sample records are made up.
+> `.env` is never committed. All names, prices, and sample records are made up.
 
-`.env` is never committed. All sample data is made up.
+## Application Routes
+| Method | URI | Description |
+| :--- | :--- | :--- |
+| `GET` | `/` | Home page with featured ulams |
+| `GET` | `/about` | Carinderia overview page |
+| `GET` | `/menu` | Searchable and category-filterable ulam catalog |
+| `GET` / `POST` | `/contact` | Customer inquiry form with validation |
+| `GET` / `POST` | `/orders/create` | Pickup order form (`DB::transaction` stock lock) |
+| `GET` | `/orders/{reference}` | Order confirmation and status view |
+| `GET` | `/admin/ulams` | Admin ulam management (create, edit, delete) |
+| `GET` | `/admin/orders` | Admin order queue and status updater |
+| `GET` | `/api/catalog` | JSON endpoint returning available ulams |
