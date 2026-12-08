@@ -21,10 +21,22 @@
 | 4 | Jeryl Clouie M. Adlawan | Frontend and Blade developer |
 | 5 | Dinah Bathshebha Callelero | Database and backend developer |
 
-## Setup
-1. `git clone https://github.com/raldisdev/itelec1-teampura.git`
-2. `composer install`
-3. Copy `.env.example` to `.env`, then run `php artisan key:generate`
+## Setup & Installation
+
+### Prerequisites
+- PHP 8.2 or higher
+- Composer
+- MySQL / MariaDB (e.g., XAMPP)
+
+### Installation Steps
+1. Clone the repository and enter the project folder:
+   git clone [https://github.com/raldisdev/itelec1-teampura.git](https://github.com/raldisdev/itelec1-teampura.git)
+   cd itelec1-teampura
+2. Install PHP dependencies:
+   composer install
+3. Create your environment file and generate the application key:
+   cp .env.example .env
+   php artisan key:generate
 4. Create an empty MySQL database named `carinderia`
 5. `php artisan migrate:fresh --seed`
 6. `php artisan serve`
